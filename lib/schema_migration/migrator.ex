@@ -172,7 +172,7 @@ defmodule EctoSparkles.Migrator do
           |> List.first()
 
         if path do
-          [{mod, _}] = Code.load_file(path)
+          [{mod, _}] = Code.compile_file(path)
           {:ok, mod}
         else
           {:error, "Could not find a loaded module for version #{version} or a migration file in #{inspect paths}"}
