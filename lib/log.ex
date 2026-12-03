@@ -116,7 +116,7 @@ defmodule EctoSparkles.Log do
     end
   end
 
-  defp check_if_slow(duration_in_ms, measurements, metadata) do
+  defp check_if_slow(duration_in_ms, _measurements, metadata) do
     {result_key, _} = metadata.result
     log_query(result_key, duration_in_ms, metadata)
   end

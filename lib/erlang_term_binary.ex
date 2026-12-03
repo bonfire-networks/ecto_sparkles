@@ -27,7 +27,7 @@ defmodule EctoSparkles.ErlangTermBinary do
   def load(raw_binary) when is_binary(raw_binary) do
     {:ok, Plug.Crypto.non_executable_binary_to_term(raw_binary, [:safe])}
   rescue
-    e in ArgumentError ->
+    ArgumentError ->
       clean_and_load(raw_binary)
   end
 

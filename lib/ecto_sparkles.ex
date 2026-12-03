@@ -409,14 +409,14 @@ defp add_indices_from_expr(indices, %{expr: expr}), do: extract_indices(expr, in
 defp add_indices_from_expr(indices, exprs) when is_list(exprs) do
   Enum.reduce(exprs, indices, fn expr, acc -> add_indices_from_expr(acc, expr) end)
 end
-defp add_indices_from_expr(indices, expr) do
+defp add_indices_from_expr(indices, _expr) do
   # IO.inspect(expr, label: "Unsupported Expression A")
   indices
 end
 
 # Extract binding indices from an expression
 defp extract_indices(%{expr: expr}, acc), do: extract_indices(expr, acc)
-defp extract_indices(%Ecto.Query.Tagged{value: value} = expr, acc) do
+defp extract_indices(%Ecto.Query.Tagged{value: value}, acc) do
   # IO.inspect(expr, label: "Tagged Expression")
   extract_indices(value, acc)
 end
@@ -431,7 +431,7 @@ defp extract_indices(list, acc) when is_list(list) do
   Enum.reduce(list, acc, &extract_indices/2)
 end
 defp extract_indices(_, acc), do: acc
-defp extract_indices(expr, acc) do
+defp extract_indices(_expr, acc) do
   # IO.inspect(expr, label: "Unsupported Expression B")
   acc
 end
