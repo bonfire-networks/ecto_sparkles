@@ -431,10 +431,11 @@ defp extract_indices(list, acc) when is_list(list) do
   Enum.reduce(list, acc, &extract_indices/2)
 end
 defp extract_indices(_, acc), do: acc
-defp extract_indices(_expr, acc) do
-  # IO.inspect(expr, label: "Unsupported Expression B")
-  acc
-end
+# TODO: shadowed by the `extract_indices(_, acc)` clause above, which matches the same args
+# defp extract_indices(_expr, acc) do
+#   # IO.inspect(expr, label: "Unsupported Expression B")
+#   acc
+# end
 
 # Add dependencies from a join to the referenced indices
 defp add_join_dependencies(refs, %{on: %{expr: expr}}), do: extract_indices(expr, refs)
