@@ -26,8 +26,16 @@ defmodule EctoSparkles.AutoMigrator do
       # try do
       Logger.info("Attempting to run migrations on startup for #{inspect(repo)}")
       EctoSparkles.Migrator.create(repo)
-      EctoSparkles.Migrator.status(repo)
-      EctoSparkles.Migrator.migrate_repo(repo, opts)
+      # the status is printed once, after migrating or when a migration fails, rather than also before
+      # EctoSparkles.Migrator.status(repo)
+      try do
+        EctoSparkles.Migrator.migrate_repo(repo, opts)
+      rescue
+        e ->
+          EctoSparkles.Migrator.status(repo)
+          reraise e, __STACKTRACE__
+      end
+
       EctoSparkles.Migrator.status(repo)
       Logger.info("Done running migrations on startup for #{inspect(repo)}")
       # no longer rescued: it made every failed migration boot anyway, with one line in the log; carrying on is now the app's choice, through `migration_error_callback_fn`
